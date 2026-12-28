@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Chatbot from "../components/Chatbot";
 import Gallery from "../components/Gallery";
 import Projects from "../components/Projects";
 import Certificates from "../components/Certificates";
@@ -43,6 +44,7 @@ function Cards({ id, title, items }: { id: string; title: string; items: string[
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
+      <Chatbot />
       <nav>
         <b>Mahnoor</b>
         <div>

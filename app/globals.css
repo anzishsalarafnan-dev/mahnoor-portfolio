@@ -140,4 +140,6 @@ article.badge { text-align: center; } article.badge img { width: 140px; height: 
   z-index: -1; background: radial-gradient(circle, #d9bd7a66, transparent 70%); translate: 0; }
 @keyframes blink { 50% { opacity: .3; } }
 @media (hover: none) { .glow { display: none; } }
-.dot-robot { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .35; }
+.dot-robot { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .6; }
+@media (max-width: 800px) { .dot-robot { opacity: .2 !important; } } /* DOT-MOBILE */
+.orb { visibility: hidden; } /* "M" orb hide */

@@ -131,3 +131,12 @@ article.badge { text-align: center; } article.badge img { width: 140px; height: 
   animation: drift 14s ease-in-out infinite; }
 .bg-icons svg:nth-child(even) { stroke: var(--gold); width: 80px; }
 @keyframes drift { 50% { translate: 20px -40px; rotate: 12deg; } }
+.robot-area { text-align: center; padding: 20px 20px 50px; color: var(--green); }
+.robot { width: min(340px, 75vw); margin: 0 auto; cursor: grab; touch-action: none;
+  filter: drop-shadow(0 25px 30px #0b5d3b55); }
+.robot:active { cursor: grabbing; }
+.signal { animation: blink 1.4s ease-in-out infinite; }
+.glow { position: fixed; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%; pointer-events: none;
+  z-index: -1; background: radial-gradient(circle, #d9bd7a66, transparent 70%); translate: 0; }
+@keyframes blink { 50% { opacity: .3; } }
+@media (hover: none) { .glow { display: none; } }

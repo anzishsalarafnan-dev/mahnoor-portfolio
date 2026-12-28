@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Robot from "../components/Robot";
 import Background from "../components/Background";
 import Labs from "../components/Labs";
 import ResumeButton from "../components/ResumeButton";
@@ -66,6 +67,7 @@ export default function Home() {
         </div>
         <div className="orb"><span>M</span></div>
       </header>
+      <Robot />
       <div className="marquee">
         <div>{[...tools, ...tools, ...tools, ...tools].map((t, i) => <span key={i}>{t}</span>)}</div>
       </div>

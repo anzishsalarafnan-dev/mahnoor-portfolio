@@ -18,22 +18,26 @@ export default function DotRobot() {
       const art = document.createElement("canvas");
       art.width = 200; art.height = 240;
       const a = art.getContext("2d")!;
-      const box = (x: number, y: number, bw: number, bh: number) => a.fillRect(x, y, bw, bh);
-      box(96, 10, 8, 30); box(88, 4, 24, 16);
-      box(40, 40, 120, 90);
-      box(24, 68, 12, 34); box(164, 68, 12, 34);
-      box(55, 142, 90, 70);
-      box(28, 146, 20, 60); box(152, 146, 20, 60);
-      box(65, 214, 25, 24); box(110, 214, 25, 24);
-      a.clearRect(62, 65, 26, 20); a.clearRect(112, 65, 26, 20);
-      a.clearRect(70, 104, 60, 10); a.clearRect(80, 160, 40, 30);
+      a.beginPath(); a.moveTo(100, 5);
+      a.bezierCurveTo(40, 10, 35, 80, 45, 125); a.lineTo(155, 125);
+      a.bezierCurveTo(165, 80, 160, 10, 100, 5); a.fill();
+      a.beginPath(); a.moveTo(45, 120); a.quadraticCurveTo(5, 140, 5, 235);
+      a.lineTo(195, 235); a.quadraticCurveTo(195, 140, 155, 120); a.fill();
+      a.globalCompositeOperation = "destination-out";
+      a.beginPath(); a.ellipse(100, 75, 34, 46, 0, 0, Math.PI * 2); a.fill();
+      a.fillRect(42, 162, 116, 66);
+      a.globalCompositeOperation = "source-over";
+      a.fillRect(78, 68, 16, 7); a.fillRect(106, 68, 16, 7);
+      a.fillRect(50, 170, 100, 50);
+      a.globalCompositeOperation = "destination-out";
+      a.font = "bold 34px monospace"; a.fillText(">_", 80, 206);
       const pixels = a.getImageData(0, 0, 200, 240).data;
-      const size = Math.min(w * 0.8, h * 0.75) / 240;
+      const size = Math.min(w * 1.1, h * 0.98) / 240;
       const left = w > 800 ? w * 0.72 - 100 * size : w / 2 - 100 * size;
       const top = h / 2 - 120 * size;
       dots = [];
-      for (let y = 0; y < 240; y += 6)
-        for (let x = 0; x < 200; x += 6)
+      for (let y = 0; y < 240; y += 3)
+        for (let x = 0; x < 200; x += 3)
           if (pixels[(y * 200 + x) * 4 + 3] > 0) {
             const hx = left + x * size, hy = top + y * size;
             dots.push({ x: Math.random() * w, y: Math.random() * h, hx, hy, vx: 0, vy: 0 });
@@ -53,7 +57,7 @@ export default function DotRobot() {
         d.vy = (d.vy + (d.hy - d.y) * 0.02) * 0.86;
         d.x += d.vx; d.y += d.vy;
         ctx.fillStyle = i % 5 === 0 ? "#a8843f" : "#0b5d3b";
-        ctx.beginPath(); ctx.arc(d.x, d.y, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(d.x, d.y, 1.1, 0, Math.PI * 2); ctx.fill();
       });
       frame = requestAnimationFrame(draw);
     }

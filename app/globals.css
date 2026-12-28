@@ -126,3 +126,8 @@ nav a::after { display: none; }
 @media (prefers-reduced-motion: reduce) { nav { animation: none; } }
 /* NAV-END */
 article.badge { text-align: center; } article.badge img { width: 140px; height: 140px; object-fit: contain; margin: 0 auto 14px; }
+.bg-icons { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-icons svg { position: absolute; width: 56px; fill: none; stroke: var(--green); stroke-width: 1.2; opacity: .12;
+  animation: drift 14s ease-in-out infinite; }
+.bg-icons svg:nth-child(even) { stroke: var(--gold); width: 80px; }
+@keyframes drift { 50% { translate: 20px -40px; rotate: 12deg; } }

@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Background from "../components/Background";
 import Labs from "../components/Labs";
 import ResumeButton from "../components/ResumeButton";
 import Chatbot from "../components/Chatbot";
@@ -47,6 +48,7 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <Chatbot />
+      <Background />
       <nav>
         <b>Mahnoor</b>
         <div>

@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Projects from "../components/Projects";
 import Certificates from "../components/Certificates";
 
 const skills = [
@@ -63,7 +64,7 @@ export default function Home() {
       </div>
       <main>
         <Cards id="skills" title="Skills" items={skills} />
-        <Cards id="projects" title="Projects" items={projects} />
+        <Projects />
         <Certificates />
         <motion.section id="contact" {...reveal}>
           <h2>Contact</h2>

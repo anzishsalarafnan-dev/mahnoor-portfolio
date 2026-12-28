@@ -45,3 +45,6 @@ article:hover { transform: translateY(-10px); border-color: var(--gold); box-sha
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.admin form { display: grid; gap: 14px; max-width: 460px; margin-bottom: 30px; }
+.admin input { background: #fffdf8; border: 1px solid var(--sand); border-radius: 10px; padding: 12px; }
+article img { width: 100%; border-radius: 10px; margin-bottom: 14px; }

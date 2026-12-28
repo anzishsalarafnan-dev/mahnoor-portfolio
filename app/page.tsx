@@ -73,7 +73,7 @@ export default function Home() {
         <Gallery />
         <motion.section id="contact" {...reveal}>
           <h2>Contact</h2>
-          <p>Contact details coming soon.</p>
+          <p><a className="btn" href="mailto:nooraqalb11@gmail.com">Email me</a> <a className="btn" href="https://www.linkedin.com/in/mahnoor-asif-ai">LinkedIn</a> <a className="btn" href="https://github.com/anzishsalarafnan-dev">GitHub</a> <a className="btn" href="https://wa.me/923141979663">WhatsApp</a></p>
         </motion.section>
       </main>
     </MotionConfig>

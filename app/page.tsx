@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Gallery from "../components/Gallery";
 import Projects from "../components/Projects";
 import Certificates from "../components/Certificates";
 
@@ -66,6 +67,7 @@ export default function Home() {
         <Cards id="skills" title="Skills" items={skills} />
         <Projects />
         <Certificates />
+        <Gallery />
         <motion.section id="contact" {...reveal}>
           <h2>Contact</h2>
           <p>Contact details coming soon.</p>

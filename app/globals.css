@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+:root { --ivory:#fbf7ee; --cream:#f3ead8; --sand:#e8dabd; --green:#0b5d3b; --gold:#a8843f; --ink:#24231f; }
+html { scroll-behavior: smooth; }
+body { background: linear-gradient(135deg, var(--ivory), var(--cream), var(--sand), var(--ivory));
+  background-size: 300% 300%; animation: flow 16s ease infinite; color: var(--ink); font-family: var(--body); }
+h1, h2, h3, nav b { font-family: var(--head); color: var(--green); }
+nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; padding: 18px 6%;
+  background: #fbf7eecc; backdrop-filter: blur(10px); }
+nav b { font-size: 1.5rem; }
+nav a { margin-left: 22px; transition: color .3s; }
+nav a:hover { color: var(--gold); }
+header { min-height: 80vh; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding: 40px 8%; }
+header > div:first-child { animation: rise 1.2s ease both; max-width: 600px; }
+h1 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1.1;
+  background: linear-gradient(90deg, var(--green), var(--gold), var(--green)); background-size: 200%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear infinite; }
+h2 { font-size: 2.4rem; margin-bottom: 28px; }
+h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.type { font-family: monospace; color: var(--green); width: 16ch; overflow: hidden; white-space: nowrap;
+  animation: typing 2.5s steps(16) both; }
+.btn { display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 40px; background: var(--green);
+  color: var(--ivory); transition: transform .3s, box-shadow .3s; }
+.btn:hover { transform: translateY(-4px); box-shadow: 0 12px 28px #0b5d3b55; }
+.orb { position: relative; width: min(300px, 75vw); aspect-ratio: 1; display: grid; place-items: center; margin: auto;
+  animation: float 6s ease-in-out infinite; }
+.orb::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent;
+  border-top-color: var(--gold); border-bottom-color: var(--green); animation: spin 9s linear infinite; }
+.orb span { font: 8rem var(--head); color: var(--gold); }
+.marquee { overflow: hidden; background: var(--green); color: var(--cream); padding: 16px 0; }
+.marquee div { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee span { padding: 0 36px; }
+section { padding: 90px 8% 0; scroll-margin-top: 60px; }
+section:last-child { padding-bottom: 90px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+article { background: #fffdf8; border: 1px solid var(--sand); border-radius: 18px; padding: 30px;
+  transition: transform .4s, box-shadow .4s, border-color .4s; }
+article:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 20px 40px #a8843f33; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@keyframes flow { 50% { background-position: 100% 100%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes shine { to { background-position: 200%; } }
+@keyframes typing { from { width: 0; } }
+@keyframes float { 50% { transform: translateY(-20px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

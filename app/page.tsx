@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Certificates from "../components/Certificates";
 
 const skills = [
   ["Cyber Security", "Kali Linux, Nmap, Wireshark, Burp Suite, Metasploit"],
@@ -63,6 +64,7 @@ export default function Home() {
       <main>
         <Cards id="skills" title="Skills" items={skills} />
         <Cards id="projects" title="Projects" items={projects} />
+        <Certificates />
         <motion.section id="contact" {...reveal}>
           <h2>Contact</h2>
           <p>Contact details coming soon.</p>

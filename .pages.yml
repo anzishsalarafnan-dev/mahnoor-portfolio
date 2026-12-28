@@ -1,0 +1,18 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: certificates
+    label: Certificates
+    type: file
+    path: data/certificates.json
+    list: true
+    fields:
+      - name: title
+        type: string
+      - name: issuer
+        type: string
+      - name: image
+        type: image
+      - name: link
+        type: string

@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import ResumeButton from "../components/ResumeButton";
 import Chatbot from "../components/Chatbot";
 import Gallery from "../components/Gallery";
 import Projects from "../components/Projects";
@@ -58,7 +59,7 @@ export default function Home() {
           <p className="type">&gt; hello, world_</p>
           <h1>Mahnoor Asif</h1>
           <p>Cyber Security Enthusiast, Agentic AI Explorer and Machine Learning Learner</p>
-          <a className="btn" href="#projects">View projects</a>
+          <a className="btn" href="#projects">View projects</a> <ResumeButton />
         </div>
         <div className="orb"><span>M</span></div>
       </header>

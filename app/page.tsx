@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Labs from "../components/Labs";
 import ResumeButton from "../components/ResumeButton";
 import Chatbot from "../components/Chatbot";
 import Gallery from "../components/Gallery";
@@ -51,7 +52,7 @@ export default function Home() {
         <div>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
+          <a href="#certificates">Certificates</a><a href="#gallery">Gallery</a><a href="#labs">Labs</a><a href="#contact">Contact</a>
         </div>
       </nav>
       <header>
@@ -71,6 +72,7 @@ export default function Home() {
         <Projects />
         <Certificates />
         <Gallery />
+        <Labs />
         <motion.section id="contact" {...reveal}>
           <h2>Contact</h2>
           <p><a className="btn" href="mailto:nooraqalb11@gmail.com">Email me</a> <a className="btn" href="https://www.linkedin.com/in/mahnoor-asif-ai">LinkedIn</a> <a className="btn" href="https://github.com/anzishsalarafnan-dev">GitHub</a> <a className="btn" href="https://wa.me/923141979663">WhatsApp</a></p>

@@ -143,3 +143,11 @@ article.badge { text-align: center; } article.badge img { width: 140px; height: 
 .dot-robot { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .75; }
 @media (max-width: 800px) { .dot-robot { opacity: .2 !important; } } /* DOT-MOBILE */
 .orb { visibility: hidden; } /* "M" orb hide */
+/* ADMIN-UI */
+.admin-menu { display: flex; flex-wrap: wrap; gap: 10px; padding: 20px 8%; background: var(--green); }
+.admin-menu a { color: var(--ivory); border: 1px solid #e6c981; border-radius: 30px; padding: 8px 16px; }
+.admin form { background: #fffdf8; border: 1px solid var(--sand); border-radius: 18px; padding: 20px; }
+.admin input[type="file"] { border: 2px dashed var(--gold); cursor: pointer; }
+.admin input[type="file"]::file-selector-button { background: var(--green); color: var(--ivory); border: 0;
+  border-radius: 20px; padding: 8px 18px; margin-right: 12px; cursor: pointer; }
+.admin summary { cursor: pointer; padding: 12px 18px; margin-bottom: 10px; border: 1px solid var(--gold); border-radius: 12px; }

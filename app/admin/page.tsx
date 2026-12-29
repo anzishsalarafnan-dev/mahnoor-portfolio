@@ -8,14 +8,14 @@ async function save(form: FormData, old?: Cert) {
   const title = String(form.get("title") || "").trim();
   const issuer = String(form.get("issuer") || "").trim();
   const hasFile = !!file && file.size > 0;
-  if (hasFile && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 3_500_000))
-    redirect("/admin?m=Use a JPG or PNG under 3.5 MB");
+  if (hasFile && (!["image/jpeg", "image/png", "image/webp", "application/pdf"].includes(file.type) || file.size > 3_500_000))
+    redirect("/admin?m=Use a JPG, PNG or PDF under 3.5 MB");
   if (link && !link.startsWith("https://")) redirect("/admin?m=Link must start with https://");
   if (!old && !hasFile && !link && !title && !issuer) redirect("/admin?m=Fill at least one field");
   const id = Date.now();
   let image = old?.image || "";
   if (hasFile)
-    image = (await put(`certs/img-${id}`, file, { access: "public", addRandomSuffix: true, contentType: file.type })).url;
+    image = (await put(`certs/img-${id}.${file.type.split("/")[1]}`, file, { access: "public", addRandomSuffix: true, contentType: file.type })).url;
   await put(`certs/data-${id}.json`, JSON.stringify({ title, issuer, link, image }), { access: "public", addRandomSuffix: true });
   if (old?.data) await del(old.data);
   if (hasFile && old?.image) await del(old.image);
@@ -64,7 +64,7 @@ function Fields({ c }: { c?: Cert }) {
       <input name="title" placeholder="Title" defaultValue={c?.title} />
       <input name="issuer" placeholder="Issued by" defaultValue={c?.issuer} />
       <input name="link" placeholder="Credential link (https://...)" defaultValue={c?.link} />
-      <input name="image" type="file" accept="image/png,image/jpeg,image/webp" />
+      <input name="image" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" />
     </>
   );
 }

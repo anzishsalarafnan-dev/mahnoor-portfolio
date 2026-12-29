@@ -14,9 +14,12 @@ export default function Certificates() {
       <div className="grid">
         {certs.map((c) => (
           <article key={c.data}>
-            {c.image && <img src={c.image} alt={c.title} />}
+            {c.image && (c.image.includes(".pdf")
+              ? <iframe src={c.image} title={c.title || "Certificate"} width="100%" height="220" />
+              : <img src={c.image} alt={c.title || "Certificate"} />)}
             <h3>{c.title}</h3>
             <p>{c.issuer}</p>
+            {c.image.includes(".pdf") && <a className="btn" href={c.image} target="_blank" rel="noreferrer">Open PDF</a>}{" "}
             {c.link && <a className="btn" href={c.link} target="_blank" rel="noreferrer">Show credential</a>}
           </article>
         ))}

@@ -15,8 +15,6 @@ export default function Weather() {
   }, []);
 
   const code = live.code ?? 0;
-  const hour = new Date().getHours();
-  const day = mode === "live" ? live.day ?? (hour >= 6 && hour < 18) : mode !== "night";
   const rain = mode === "rain" || (mode === "live" && ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95));
   const snow = mode === "live" && ((code >= 71 && code <= 77) || code === 85 || code === 86);
 
@@ -26,8 +24,7 @@ export default function Weather() {
 
   return (
     <>
-      <div className={day ? "sky" : "sky night"} aria-hidden="true">
-        <i className={day ? "sun" : "moon"} />
+      <div className="sky" aria-hidden="true">
         {(rain || snow) && Array.from({ length: 40 }, (_, i) => (
           <b key={i} className={snow ? "flake" : "drop"}
             style={{ left: `${(i * 41) % 100}%`, animationDelay: `-${(i % 13) / 6}s` }} />
@@ -38,7 +35,7 @@ export default function Weather() {
       </div>
       <div className="weather">
         <p>{live.temp !== undefined ? `${live.city} ${Math.round(live.temp)}°C` : "Live sky"}</p>
-        {["live", "day", "night", "rain"].map((m) => (
+        {["live", "rain"].map((m) => (
           <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>{m}</button>
         ))}
       </div>

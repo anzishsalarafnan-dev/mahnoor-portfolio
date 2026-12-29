@@ -1,5 +1,5 @@
 import { put, del } from "@vercel/blob";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { getCerts, type Cert } from "@/lib/certs";
 
 async function save(form: FormData, old?: Cert) {
@@ -38,7 +38,12 @@ async function find(form: FormData) {
 async function add(form: FormData) {
   "use server";
   await check(form);
-  await save(form);
+  try {
+    await save(form);
+  } catch (e) {
+    unstable_rethrow(e);
+    redirect("/admin?m=" + encodeURIComponent("ERROR: " + (e as Error).message));
+  }
   redirect("/admin?m=Certificate added");
 }
 

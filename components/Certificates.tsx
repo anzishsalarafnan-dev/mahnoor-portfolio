@@ -5,7 +5,7 @@ import type { Cert } from "@/lib/certs";
 export default function Certificates() {
   const [certs, setCerts] = useState<Cert[]>([]);
   useEffect(() => {
-    fetch("/api/certificates").then((r) => r.json()).then(setCerts).catch(() => {});
+    fetch("/api/certificates").then((r) => r.json()).then((d: Cert[]) => setCerts(d.reverse())).catch(() => {});
   }, []);
   return (
     <section id="certificates">

@@ -62,22 +62,24 @@ function HeadControl() {
         if (stop) return stream.getTracks().forEach((t) => t.stop());
         video.srcObject = stream;
         await video.play();
-        const { FilesetResolver, FaceDetector } = await import("@mediapipe/tasks-vision");
+        const { FilesetResolver, HandLandmarker } = await import("@mediapipe/tasks-vision");
         const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-        const face = await FaceDetector.createFromOptions(files, {
-          baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite" },
+        const hands = await HandLandmarker.createFromOptions(files, {
+          baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" },
           runningMode: "VIDEO",
+          numHands: 1,
         });
-        if (stop) return face.close();
-        close = () => face.close();
-        setNote("Move your head left and right");
+        if (stop) return hands.close();
+        close = () => hands.close();
+        setNote("Show your hand: left/right to turn, up/down to scroll");
         let smooth = 0;
         const tick = () => {
-          const box = face.detectForVideo(video, performance.now()).detections[0]?.boundingBox;
-          if (box) {
-            const x = 0.5 - (box.originX + box.width / 2) / video.videoWidth;
-            smooth += (x - smooth) * 0.2;
-            document.documentElement.style.setProperty("--head", `${smooth * 50}deg`);
+          const palm = hands.detectForVideo(video, performance.now()).landmarks[0]?.[9];
+          if (palm) {
+            smooth += (0.5 - palm.x - smooth) * 0.25;
+            document.documentElement.style.setProperty("--head", `${smooth * 70}deg`);
+            const push = palm.y < 0.35 ? palm.y - 0.35 : palm.y > 0.65 ? palm.y - 0.65 : 0;
+            if (push) window.scrollBy({ top: push * 60, behavior: "instant" });
           }
           frame = requestAnimationFrame(tick);
         };
@@ -98,7 +100,7 @@ function HeadControl() {
 
   return (
     <div className="head-control">
-      <button onClick={() => setOn(!on)}>{on ? "Stop camera" : "Control with your head"}</button>
+      <button onClick={() => setOn(!on)}>{on ? "Stop camera" : "Control with your hand"}</button>
       <small>{note || "Optional. Video stays on your device."}</small>
     </div>
   );

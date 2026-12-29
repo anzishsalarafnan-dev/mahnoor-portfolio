@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import SelfAware from "../components/SelfAware";
 import Weather from "../components/Weather";
 import Shatter from "../components/Shatter";
 import Magic from "../components/Magic";
@@ -56,6 +57,7 @@ export default function Home() {
       <DotRobot />
       <Effects />
       <Shatter />
+      <SelfAware />
       <nav>
         <b>Mahnoor</b>
         <div>

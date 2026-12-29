@@ -298,3 +298,10 @@ html.glitch body { animation: hackglitch .12s steps(2) infinite; }
   clip-path: polygon(0 0, 100% 62%, 58% 66%, 80% 96%, 62% 100%, 42% 70%, 0 100%); filter: drop-shadow(0 4px 6px #0006); }
 @keyframes hackglitch { 0% { translate: -6px 2px; filter: hue-rotate(90deg); } 100% { translate: 6px -2px; filter: hue-rotate(-90deg); } }
 /* AWARE-END */
+/* LAB-START */
+.lab { max-width: 960px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+.lab canvas { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 10px auto; border-radius: 22px; background: #fffdf8;
+  border: 1px solid var(--gold); touch-action: pan-y; }
+.lab button { margin: 4px; padding: 8px 20px; border-radius: 30px; border: 1px solid var(--gold); background: #fff; cursor: pointer; }
+.lab button[aria-pressed="true"] { background: var(--green); color: #fff; }
+/* LAB-END */

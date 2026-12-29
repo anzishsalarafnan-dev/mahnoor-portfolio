@@ -63,7 +63,7 @@ export default function Home() {
         <div>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
-          <a href="#certificates">Certificates</a><a href="#gallery">Gallery</a><a href="#labs">Labs</a><a href="#contact">Contact</a>
+          <a href="#certificates">Certificates</a><a href="#gallery">Gallery</a><a href="#labs">Labs</a><a href="/lab">Lab</a><a href="#contact">Contact</a>
         </div>
       </nav>
       <Weather />

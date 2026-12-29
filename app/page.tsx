@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Shatter from "../components/Shatter";
 import Magic from "../components/Magic";
 import Showcase from "../components/Showcase";
 import Effects from "../components/Effects";
@@ -53,6 +54,7 @@ export default function Home() {
       <Chatbot />
       <DotRobot />
       <Effects />
+      <Shatter />
       <nav>
         <b>Mahnoor</b>
         <div>

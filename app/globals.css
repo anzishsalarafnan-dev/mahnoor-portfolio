@@ -195,3 +195,19 @@ body { overflow-x: clip; }
 @keyframes burst { to { translate: var(--x) var(--y); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .intro, .progress { display: none; } }
 /* EFFECTS-END */
+/* WOW-START */
+.globe { position: relative; width: min(420px, 90vw); aspect-ratio: 1; margin: 30px auto; cursor: grab;
+  touch-action: pan-y; user-select: none; }
+.globe span { position: absolute; left: 50%; top: 50%; white-space: nowrap; padding: 6px 14px; border-radius: 30px;
+  background: var(--green); color: #f6e3b0; border: 1px solid #c8a046; font-size: .85rem; }
+body::after { content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+  background: radial-gradient(circle at 20% 30%, #0b5d3b22, transparent 40%),
+    radial-gradient(circle at 80% 60%, #c8a04633, transparent 40%); animation: aurora 12s ease-in-out infinite alternate; }
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.grid article { border: 2px solid transparent; animation: ring 5s linear infinite;
+  background: linear-gradient(#fffdf8, #fffdf8) padding-box,
+    conic-gradient(from var(--angle), var(--sand), var(--gold), var(--green), var(--sand)) border-box; }
+@keyframes ring { to { --angle: 360deg; } }
+@keyframes aurora { to { transform: translate(8%, -6%) rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { body::after, .grid article { animation: none; } }
+/* WOW-END */

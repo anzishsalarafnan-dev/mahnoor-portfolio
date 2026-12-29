@@ -21,49 +21,77 @@ function XRay() {
   );
 }
 
+const cards = [["Kali Linux", "Security"], ["Python", "Programming"], ["Nmap", "Scanning"], ["Agentic AI", "Learning"],
+  ["Wireshark", "Analysis"], ["Pandas", "Data"], ["Burp Suite", "Web security"], ["LLMs", "AI"], ["Teaching", "Soft skill"], ["Scikit-learn", "ML"]];
+
 function Gravity() {
   const box = useRef<HTMLDivElement>(null);
+  const api = useRef({ drop: () => {}, reset: () => {} });
   useEffect(() => {
     const el = box.current!;
-    const items = Array.from(el.querySelectorAll<HTMLElement>("span"));
-    const b = items.map((_, i) => ({ x: (i * 83) % Math.max(1, el.clientWidth - 110), y: -60 - i * 50, vx: (i % 3) - 1, vy: 0, held: false }));
-    let frame = 0, on = false, px = 0, py = 0;
-    const seen = new IntersectionObserver(([e]) => { on = e.isIntersecting; });
-    seen.observe(el);
+    const items = Array.from(el.querySelectorAll<HTMLElement>(".gcard"));
+    const b = items.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, free: false, held: false, moved: 0 }));
+    let frame = 0, px = 0, py = 0;
+    const reset = () => {
+      const w = items[0].offsetWidth + 12, cols = Math.max(1, Math.floor((el.clientWidth - 12) / w));
+      const count = Math.min(cols, 5), left = (el.clientWidth - count * w + 12) / 2;
+      b.forEach((o, i) => Object.assign(o, { x: left + (i % count) * w, y: 80 + Math.floor(i / count) * 72,
+        vx: 0, vy: 0, free: false, held: false }));
+    };
+    const drop = () => b.forEach((o, i) => { o.free = true; o.vx = (i % 5) - 2; o.vy = -(i % 3) * 2; });
+    api.current = { drop, reset };
     const tick = () => {
-      if (on) b.forEach((o, i) => {
-        const s = items[i], maxX = el.clientWidth - s.offsetWidth, maxY = el.clientHeight - s.offsetHeight;
-        if (!o.held) {
-          o.vy += 0.5; o.x += o.vx; o.y += o.vy; o.vx *= 0.99;
-          if (o.y > maxY) { o.y = maxY; o.vy *= -0.65; o.vx *= 0.95; }
-          if (o.x < 0 || o.x > maxX) { o.x = Math.max(0, Math.min(maxX, o.x)); o.vx *= -0.8; }
+      b.forEach((o, i) => {
+        const s = items[i], maxX = el.clientWidth - s.offsetWidth, maxY = el.clientHeight - s.offsetHeight - 8;
+        if (o.free && !o.held) {
+          o.vy += 0.9; o.x += o.vx; o.y += o.vy; o.vx *= 0.985;
+          if (o.y > maxY) { o.y = maxY; o.vy = o.vy > 3 ? -o.vy * 0.55 : 0; o.vx *= 0.9; }
+          if (o.x < 0 || o.x > maxX) { o.x = Math.max(0, Math.min(maxX, o.x)); o.vx *= -0.7; }
+          b.forEach((q, j) => {
+            if (i === j || !q.free) return;
+            const ox = s.offsetWidth - Math.abs(o.x - q.x), oy = s.offsetHeight - Math.abs(o.y - q.y);
+            if (ox <= 0 || oy <= 0) return;
+            if (ox < oy) { o.x += (o.x < q.x ? -ox : ox) / 2; o.vx *= 0.6; }
+            else if (o.y < q.y) { o.y -= oy; o.vy = Math.min(o.vy, 0); }
+          });
         }
-        s.style.transform = `translate(${o.x}px, ${o.y}px)`;
+        s.style.transform = `translate(${o.x}px, ${o.y}px) rotate(${o.free ? o.vx * 1.5 : 0}deg)`;
       });
       frame = requestAnimationFrame(tick);
     };
-    tick();
     items.forEach((s, i) => {
-      s.onpointerdown = (e) => { s.setPointerCapture(e.pointerId); b[i].held = true; px = e.clientX; py = e.clientY; };
+      s.onpointerdown = (e) => { s.setPointerCapture(e.pointerId); b[i].held = true; b[i].moved = 0; px = e.clientX; py = e.clientY; };
       s.onpointermove = (e) => {
-        if (!b[i].held) return;
-        b[i].vx = e.clientX - px; b[i].vy = e.clientY - py;
-        b[i].x += b[i].vx; b[i].y += b[i].vy; px = e.clientX; py = e.clientY;
+        const o = b[i];
+        if (!o.held) return;
+        o.vx = (e.clientX - px) * 1.3; o.vy = (e.clientY - py) * 1.3;
+        o.x += e.clientX - px; o.y += e.clientY - py;
+        o.moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py);
+        px = e.clientX; py = e.clientY;
       };
-      s.onpointerup = s.onpointercancel = () => { b[i].held = false; };
+      s.onpointerup = s.onpointercancel = () => {
+        const o = b[i];
+        o.held = false; o.free = true;
+        if (o.moved < 6) { o.vy = -7; o.vx = (i % 2 ? 1 : -1) * 3; }
+      };
     });
-    return () => { cancelAnimationFrame(frame); seen.disconnect(); };
+    reset(); tick();
+    window.addEventListener("resize", reset);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", reset); };
   }, []);
   return (
     <div ref={box} className="gravity">
-      <p>Pick up a skill and throw it</p>
-      {tags.map((t) => <span key={t}>{t}</span>)}
+      <div className="gbar">
+        <button onClick={() => api.current.drop()}>Drop all</button>
+        <button onClick={() => api.current.reset()}>Arrange</button>
+      </div>
+      {cards.map(([name, kind]) => <div className="gcard" key={name}><b>{name}</b><small>{kind}</small></div>)}
     </div>
   );
 }
 
 function Layer({ p, i, name, text }: { p: MotionValue<number>; i: number; name: string; text: string }) {
-  const y = useTransform(p, [0.1, 0.5, 0.75, 0.95], [i * 8, (i - 1.5) * 120, (i - 1.5) * 120, i * 8]);
+  const y = useTransform(p, [0.02, 0.3, 0.7, 0.98], [i * 8, (i - 1.5) * 120, (i - 1.5) * 120, i * 8]);
   return (
     <motion.div className="layer" style={{ y, zIndex: 4 - i }}>
       <b>{name}</b><small>{text}</small>

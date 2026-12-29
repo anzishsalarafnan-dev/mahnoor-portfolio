@@ -211,3 +211,35 @@ body::after { content: ""; position: fixed; inset: -20%; z-index: -2; pointer-ev
 @keyframes aurora { to { transform: translate(8%, -6%) rotate(12deg); } }
 @media (prefers-reduced-motion: reduce) { body::after, .grid article { animation: none; } }
 /* WOW-END */
+/* FIVE-START */
+h1 { animation: textReveal 1.6s 1.8s cubic-bezier(.2,.8,.2,1) both, shine 5s linear infinite; }
+.grid article { animation: rotate3D .9s both, ring 5s linear infinite; }
+@supports (animation-timeline: view()) {
+  .grid article { animation-timeline: view(), auto; animation-range: entry 0% entry 80%, normal; }
+  h2 { animation: glitchReveal linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+}
+header { position: relative; isolation: isolate; }
+header::before { content: ""; position: absolute; z-index: -1; width: min(420px, 80vw); aspect-ratio: 1; right: 6%; top: 12%;
+  background: linear-gradient(135deg, #0b5d3b2e, #c8a0464d); animation: liquidMorph 9s ease-in-out infinite; }
+.btn:hover { animation: elasticScale .7s, shine 6s linear infinite; }
+
+.shell { width: min(620px, 90vw); margin: 20px auto 50px; padding: 18px; border-radius: 18px; background: #062b1d;
+  color: #d8f3e3; font-family: monospace; border: 1px solid #c8a046; box-shadow: 0 25px 60px #0b5d3b55; }
+.shell-top { color: #e6c981; margin-bottom: 14px; }
+.shell-top i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: #c8a046; }
+.shell .out { min-height: 4.8em; margin: 8px 0 14px; color: #8ff0b6; }
+.shell b { animation: caret .8s steps(1) infinite; }
+.shell button { margin: 4px; padding: 8px 16px; border-radius: 20px; border: 1px solid #c8a046; color: #e6c981; cursor: pointer; }
+.shell button:hover { background: #c8a046; color: #062b1d; animation: elasticScale .6s; }
+
+@keyframes textReveal { from { clip-path: inset(0 100% 0 0); filter: blur(12px); translate: -30px 0; }
+  to { clip-path: inset(0); filter: blur(0); } }
+@keyframes rotate3D { from { opacity: 0; rotate: y 80deg; } }
+@keyframes liquidMorph { 0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; rotate: 25deg; } }
+@keyframes elasticScale { 30% { scale: 1.18 .85; } 50% { scale: .9 1.1; } 70% { scale: 1.06 .96; } }
+@keyframes glitchReveal { 0% { opacity: 0; translate: -25px 0; text-shadow: 8px 0 #e0245e, -8px 0 #00a8c6; }
+  30% { opacity: 1; translate: 18px 0; } 55% { translate: -10px 0; text-shadow: -6px 0 #e0245e, 6px 0 #00a8c6; }
+  100% { opacity: 1; translate: 0; text-shadow: 0 0 transparent; } }
+@keyframes caret { 50% { opacity: 0; } }
+/* FIVE-END */

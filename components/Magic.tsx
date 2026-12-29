@@ -79,12 +79,12 @@ function HeadControl() {
         const tick = () => {
           const palm = hands.detectForVideo(video, performance.now()).landmarks[0]?.[9];
           if (palm) {
-            const turn = Math.max(-45, Math.min(45, (0.5 - palm.x) * 180));
-            smooth += (turn - smooth) * 0.5;
+            const turn = Math.max(-45, Math.min(45, (0.5 - palm.x) * 300));
+            smooth += (turn - smooth) * 0.8;
             document.documentElement.style.setProperty("--head", `${smooth}deg`);
             const move = palm.y - 0.5;
-            if (Math.abs(move) > 0.07)
-              window.scrollBy({ top: (move - Math.sign(move) * 0.07) * 110, behavior: "instant" });
+            if (Math.abs(move) > 0.03)
+              window.scrollBy({ top: (move - Math.sign(move) * 0.03) * 280, behavior: "instant" });
             setNote("Hand detected ✓");
           } else setNote("No hand: show your open palm");
           frame = requestAnimationFrame(tick);

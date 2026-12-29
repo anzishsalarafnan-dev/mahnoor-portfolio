@@ -75,7 +75,5 @@ export default function SelfAware() {
       <p>&gt; {text}▋</p>
       <button onClick={() => window.dispatchEvent(new Event("skip-aware"))}>Skip</button>
     </div>
-  ) : (
-    <button className="replay" onClick={() => setRun((n) => n + 1)}>↻ Replay</button>
-  );
+  ) : null;
 }

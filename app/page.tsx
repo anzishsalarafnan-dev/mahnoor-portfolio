@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Magic from "../components/Magic";
 import Showcase from "../components/Showcase";
 import Effects from "../components/Effects";
 import DotRobot from "../components/DotRobot";
@@ -70,6 +71,7 @@ export default function Home() {
         <div className="orb"><span>M</span></div>
       </header>
       <Showcase />
+      <Magic />
       <div className="marquee">
         <div>{[...tools, ...tools, ...tools, ...tools].map((t, i) => <span key={i}>{t}</span>)}</div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import Weather from "../components/Weather";
 import Shatter from "../components/Shatter";
 import Magic from "../components/Magic";
 import Showcase from "../components/Showcase";
@@ -63,6 +64,7 @@ export default function Home() {
           <a href="#certificates">Certificates</a><a href="#gallery">Gallery</a><a href="#labs">Labs</a><a href="#contact">Contact</a>
         </div>
       </nav>
+      <Weather />
       <header>
         <div>
           <p className="type">&gt; hello, world_</p>

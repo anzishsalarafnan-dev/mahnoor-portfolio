@@ -1,3 +1,4 @@
+import { updateTag } from "next/cache";
 import { put, del } from "@vercel/blob";
 import { redirect } from "next/navigation";
 import { getLabs } from "@/lib/labs";
@@ -13,6 +14,7 @@ async function save(form: FormData) {
   const old = (await getLabs()).find((l) => l.data === form.get("data"));
   if (form.get("action") === "delete") {
     if (old) await del([old.image, old.data!].filter(Boolean));
+    updateTag("blob");
     back("Badge deleted");
   }
   const title = String(form.get("title") || "").trim();
@@ -29,6 +31,7 @@ async function save(form: FormData) {
   await put(`labs/data-${Date.now()}.json`, JSON.stringify({ title, link, image }), { access: "public", addRandomSuffix: true });
   if (old) await del(old.data!);
   if (old?.image && hasFile) await del(old.image);
+  updateTag("blob");
   back("Badge saved");
 }
 

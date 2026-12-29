@@ -1,5 +1,5 @@
 const pages = [
-  ["/admin", "Certificates"], ["/admin/projects", "Projects"], ["/admin/gallery", "Gallery"],
+  ["/admin/dashboard", "Dashboard"], ["/admin", "Certificates"], ["/admin/projects", "Projects"], ["/admin/gallery", "Gallery"],
   ["/admin/labs", "Labs"], ["/admin/bot", "Bot info"], ["/admin/resume", "Resume"], ["/", "View website"],
 ];
 

@@ -1,3 +1,4 @@
+import { updateTag } from "next/cache";
 import { put, del } from "@vercel/blob";
 import { redirect } from "next/navigation";
 import { getInfo } from "@/lib/info";
@@ -14,6 +15,7 @@ async function save(form: FormData) {
   if (!removing && text)
     await put(`info/data-${Date.now()}.txt`, text, { access: "public", addRandomSuffix: true });
   if (old && (removing || text)) await del(old.data);
+  updateTag("blob");
   redirect("/admin/bot?m=Saved");
 }
 

@@ -1,3 +1,4 @@
+import { updateTag } from "next/cache";
 import { put, del } from "@vercel/blob";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { getCerts, type Cert } from "@/lib/certs";
@@ -44,6 +45,7 @@ async function add(form: FormData) {
     unstable_rethrow(e);
     redirect("/admin?m=" + encodeURIComponent("ERROR: " + (e as Error).message));
   }
+  updateTag("blob");
   redirect("/admin?m=Certificate added");
 }
 
@@ -51,6 +53,7 @@ async function edit(form: FormData) {
   "use server";
   await check(form);
   await save(form, await find(form));
+  updateTag("blob");
   redirect("/admin?m=Certificate updated");
 }
 
@@ -59,6 +62,7 @@ async function remove(form: FormData) {
   await check(form);
   const cert = await find(form);
   await del([cert.image, cert.data].filter(Boolean) as string[]);
+  updateTag("blob");
   redirect("/admin?m=Certificate deleted");
 }
 

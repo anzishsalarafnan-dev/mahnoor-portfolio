@@ -1,4 +1,6 @@
+import { updateTag } from "next/cache";
 import { put, del, list } from "@vercel/blob";
+import { cachedList } from "@/lib/blob";
 import { redirect } from "next/navigation";
 
 const back = (m: string): never => redirect("/admin/resume?m=" + encodeURIComponent(m));
@@ -13,16 +15,17 @@ async function save(form: FormData) {
   const file = form.get("file") as File | null;
   if (!removing && (!file || file.type !== "application/pdf" || file.size > 3_500_000))
     back("Choose a PDF under 3.5 MB");
-  const { blobs } = await list({ prefix: "resume/" });
+  const { blobs } = await cachedList({ prefix: "resume/" });
   if (!removing)
     await put("resume/Mahnoor-CV.pdf", file!, { access: "public", addRandomSuffix: true });
   if (blobs.length) await del(blobs.map((b) => b.url));
+  updateTag("blob");
   back(removing ? "CV deleted" : "CV saved");
 }
 
 export default async function Admin({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const { m } = await searchParams;
-  const { blobs } = await list({ prefix: "resume/" });
+  const { blobs } = await cachedList({ prefix: "resume/" });
   return (
     <section className="admin">
       <h2>Resume</h2>

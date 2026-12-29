@@ -1,3 +1,4 @@
+import { updateTag } from "next/cache";
 import { put, del } from "@vercel/blob";
 import { redirect } from "next/navigation";
 import { getProjects, type Project } from "@/lib/projects";
@@ -39,6 +40,7 @@ async function add(form: FormData) {
   "use server";
   await check(form);
   await save(form);
+  updateTag("blob");
   back("Project added");
 }
 
@@ -46,6 +48,7 @@ async function edit(form: FormData) {
   "use server";
   await check(form);
   await save(form, await find(form));
+  updateTag("blob");
   back("Project updated");
 }
 
@@ -54,6 +57,7 @@ async function remove(form: FormData) {
   await check(form);
   const p = await find(form);
   await del([p.image, p.data].filter(Boolean) as string[]);
+  updateTag("blob");
   back("Project deleted");
 }
 

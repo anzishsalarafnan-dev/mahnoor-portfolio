@@ -1,3 +1,4 @@
+import { updateTag } from "next/cache";
 import { put, del } from "@vercel/blob";
 import { redirect } from "next/navigation";
 import { getPhotos } from "@/lib/gallery";
@@ -29,6 +30,7 @@ async function add(form: FormData) {
     back("Use a JPG or PNG under 3.5 MB");
   const img = await put(`gallery/img-${Date.now()}`, file, { access: "public", addRandomSuffix: true, contentType: file.type });
   await write(String(form.get("caption") || ""), img.url);
+  updateTag("blob");
   back("Photo added");
 }
 
@@ -38,6 +40,7 @@ async function edit(form: FormData) {
   const p = await find(form);
   await write(String(form.get("caption") || ""), p.image);
   await del(p.data!);
+  updateTag("blob");
   back("Caption updated");
 }
 
@@ -46,6 +49,7 @@ async function remove(form: FormData) {
   await check(form);
   const p = await find(form);
   await del([p.image, p.data!]);
+  updateTag("blob");
   back("Photo deleted");
 }
 

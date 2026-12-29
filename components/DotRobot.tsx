@@ -58,7 +58,7 @@ export default function DotRobot() {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dots = model();
+    const dots = model().filter((_, i) => window.innerWidth > 800 || i % 3 === 0);
     const mouse = { x: -999, y: -999 };
     let frame = 0, turn = 0, w = 0, h = 0;
 

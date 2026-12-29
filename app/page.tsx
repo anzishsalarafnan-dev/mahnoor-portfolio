@@ -1,6 +1,5 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
-import Terminal from "../components/Terminal";
 import Effects from "../components/Effects";
 import DotRobot from "../components/DotRobot";
 import Labs from "../components/Labs";
@@ -69,7 +68,6 @@ export default function Home() {
         </div>
         <div className="orb"><span>M</span></div>
       </header>
-      <Terminal />
       <div className="marquee">
         <div>{[...tools, ...tools, ...tools, ...tools].map((t, i) => <span key={i}>{t}</span>)}</div>
       </div>

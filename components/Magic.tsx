@@ -68,6 +68,9 @@ function HeadControl() {
           baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" },
           runningMode: "VIDEO",
           numHands: 1,
+          minHandDetectionConfidence: 0.3,
+          minHandPresenceConfidence: 0.3,
+          minTrackingConfidence: 0.3,
         });
         if (stop) return hands.close();
         close = () => hands.close();
@@ -76,11 +79,14 @@ function HeadControl() {
         const tick = () => {
           const palm = hands.detectForVideo(video, performance.now()).landmarks[0]?.[9];
           if (palm) {
-            smooth += (0.5 - palm.x - smooth) * 0.25;
-            document.documentElement.style.setProperty("--head", `${smooth * 70}deg`);
-            const push = palm.y < 0.35 ? palm.y - 0.35 : palm.y > 0.65 ? palm.y - 0.65 : 0;
-            if (push) window.scrollBy({ top: push * 60, behavior: "instant" });
-          }
+            const turn = Math.max(-45, Math.min(45, (0.5 - palm.x) * 180));
+            smooth += (turn - smooth) * 0.5;
+            document.documentElement.style.setProperty("--head", `${smooth}deg`);
+            const move = palm.y - 0.5;
+            if (Math.abs(move) > 0.07)
+              window.scrollBy({ top: (move - Math.sign(move) * 0.07) * 110, behavior: "instant" });
+            setNote("Hand detected ✓");
+          } else setNote("No hand: show your open palm");
           frame = requestAnimationFrame(tick);
         };
         tick();

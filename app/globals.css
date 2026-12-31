@@ -385,7 +385,7 @@ h2 { margin-bottom: 22px; }
 }
 /* WIDE-END */
 .exploded { height: 150vh; } /* SCROLLFIX */
-.portal-stage > b.zoom-word { position: relative; font-size: 13vw; white-space: nowrap; } main .portal { margin: 0 -8%; } /* ZOOM2 */
+.portal-stage > b.zoom-word { position: relative; font-size: 13vw; white-space: nowrap; } main .portal { margin: 0; } /* ZOOM2 */
 .portal { height: 210vh; } /* ZOOMSPEED */
 .tool-shot { cursor: pointer; } .tool-shot.reborn { box-shadow: 0 0 0 4px #c8a046, 0 30px 60px #a8843f66; } /* SHOTBREAK */
 #contact .btn { display: inline-flex; align-items: center; gap: 10px; margin: 6px 4px; } #contact .btn svg { width: 1.25em; height: 1.25em; } /* ICONS-LINE */
@@ -420,3 +420,12 @@ h2 { margin-bottom: 22px; }
   .exploded .stage { height: 390px; top: max(20px, calc(50vh - 195px)); }
 }
 /* GAPFIX-END */
+/* BOTFIX-START */
+html, body { max-width: 100%; overflow-x: clip; }
+.portal, .portal-stage { max-width: 100%; overflow-x: clip; }
+@media (max-width: 800px) {
+  .bot { right: 22px; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .fab { width: 56px; height: 56px; }
+  .panel { position: fixed; left: 12px; right: 12px; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); width: auto; }
+}
+/* BOTFIX-END */

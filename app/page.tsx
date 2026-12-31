@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import { FaEnvelope, FaLinkedinIn, FaGithub, FaWhatsapp } from "react-icons/fa6";
 import PortalZoom from "../components/PortalZoom";
 import ToolShots from "../components/ToolShots";
 import Weather from "../components/Weather";
@@ -88,7 +89,7 @@ export default function Home() {
         <Labs />
         <motion.section id="contact" {...reveal}>
           <h2>Contact</h2>
-          <p><a className="btn" href="mailto:nooraqalb11@gmail.com">Email me</a> <a className="btn" href="https://www.linkedin.com/in/mahnoor-asif-ai">LinkedIn</a> <a className="btn" href="https://github.com/anzishsalarafnan-dev">GitHub</a> <a className="btn" href="https://wa.me/923141979663">WhatsApp</a></p>
+          <p><a className="btn" href="mailto:nooraqalb11@gmail.com"><FaEnvelope /> Email me</a> <a className="btn" href="https://www.linkedin.com/in/mahnoor-asif-ai"><FaLinkedinIn /> LinkedIn</a> <a className="btn" href="https://github.com/anzishsalarafnan-dev"><FaGithub /> GitHub</a> <a className="btn" href="https://wa.me/923141979663"><FaWhatsapp /> WhatsApp</a></p>
         </motion.section>
       </main>
     </MotionConfig>

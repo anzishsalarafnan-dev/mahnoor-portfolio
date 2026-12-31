@@ -99,12 +99,11 @@ const layers = [
   { name: "Soft Skills", text: "Working with people", Icon: Users, tags: ["Communication", "Mentoring", "Teamwork"] },
 ];
 
-function Layer({ open, i }: { open: boolean; i: number }) {
+function Layer({ p, i }: { p: MotionValue<number>; i: number }) {
+  const y = useTransform(p, [0, 0.12, 0.9, 1], [i * 10, (i - 1.5) * 132, (i - 1.5) * 132, i * 10]);
   const { name, text, Icon, tags } = layers[i];
   return (
-    <motion.div className="layer" style={{ zIndex: 4 - i }}
-      initial={false} animate={{ y: open ? 0 : (1.5 - i) * 120, opacity: open ? 1 : 0 }}
-      transition={{ duration: 0.35, delay: i * 0.05, ease: "easeOut" }}>
+    <motion.div className="layer" style={{ y, zIndex: 4 - i }}>
       <span className="licon"><Icon size={28} /></span>
       <div><b>{name}</b><small>{text}</small></div>
       <ul>{tags.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -114,11 +113,11 @@ function Layer({ open, i }: { open: boolean; i: number }) {
 
 function Exploded() {
   const ref = useRef<HTMLDivElement>(null);
-  const open = useInView(ref, { once: true, margin: "0px 0px 150px 0px" });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end end"] });
   return (
     <div ref={ref} className="exploded">
       <div className="stage">
-        {layers.map((l, i) => <Layer key={l.name} open={open} i={i} />)}
+        {layers.map((l, i) => <Layer key={l.name} p={scrollYProgress} i={i} />)}
       </div>
     </div>
   );

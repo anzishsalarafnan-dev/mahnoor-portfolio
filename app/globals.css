@@ -412,3 +412,11 @@ h2 { margin-bottom: 22px; }
   .layer small { font-size: .75rem; }
 }
 /* MOBFIX-END */
+/* GAPFIX-START */
+.exploded { height: 760px; }
+.exploded .stage { height: 540px; top: max(70px, calc(50vh - 270px)); }
+@media (max-width: 800px) {
+  .exploded { height: 560px; }
+  .exploded .stage { height: 390px; top: max(20px, calc(50vh - 195px)); }
+}
+/* GAPFIX-END */

@@ -36,7 +36,7 @@ function Gravity() {
     const reset = () => {
       const w = items[0].offsetWidth + 12, cols = Math.max(1, Math.floor((el.clientWidth - 12) / w));
       const count = Math.min(cols, 5), left = (el.clientWidth - count * w + 12) / 2;
-      b.forEach((o, i) => Object.assign(o, { x: left + (i % count) * w, y: 80 + Math.floor(i / count) * 72,
+      b.forEach((o, i) => Object.assign(o, { x: left + (i % count) * w, y: (el.querySelector<HTMLElement>(".gbar")?.offsetHeight ?? 72) + 8 + Math.floor(i / count) * 66,
         vx: 0, vy: 0, free: false, held: false }));
     };
     const drop = () => b.forEach((o, i) => { o.free = true; o.vx = (i % 5) - 2; o.vy = -(i % 3) * 2; });
@@ -100,7 +100,7 @@ const layers = [
 ];
 
 function Layer({ p, i }: { p: MotionValue<number>; i: number }) {
-  const y = useTransform(p, [0, 0.12, 0.9, 1], [i * 10, (i - 1.5) * 132, (i - 1.5) * 132, i * 10]);
+  const y = useTransform(p, [0, 0.12, 0.9, 1], [i * 10, (i - 1.5) * (typeof window !== "undefined" && window.innerWidth < 700 ? 96 : 132), (i - 1.5) * (typeof window !== "undefined" && window.innerWidth < 700 ? 96 : 132), i * 10]);
   const { name, text, Icon, tags } = layers[i];
   return (
     <motion.div className="layer" style={{ y, zIndex: 4 - i }}>

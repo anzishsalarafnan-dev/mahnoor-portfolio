@@ -389,3 +389,26 @@ h2 { margin-bottom: 22px; }
 .portal { height: 210vh; } /* ZOOMSPEED */
 .tool-shot { cursor: pointer; } .tool-shot.reborn { box-shadow: 0 0 0 4px #c8a046, 0 30px 60px #a8843f66; } /* SHOTBREAK */
 #contact .btn { display: inline-flex; align-items: center; gap: 10px; margin: 6px 4px; } #contact .btn svg { width: 1.25em; height: 1.25em; } /* ICONS-LINE */
+/* MOBFIX-START */
+@media (max-width: 800px) {
+  nav, nav:hover { justify-content: center; margin: 6px 8px 0; padding: 8px; gap: 6px; }
+  nav b { width: 100%; text-align: center; }
+  nav > div:first-of-type { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 2px; }
+  nav a { padding: 4px 8px; font-size: .78rem; margin: 0; }
+  nav .weather { width: 100%; justify-content: center; }
+  nav, nav:hover { position: static; }
+
+  .bot { right: 14px; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .head-control { display: none; }
+
+  .gravity { height: 480px; width: 94%; }
+  .gbar { padding: 10px; gap: 8px; }
+  .gcard { width: min(136px, 42%); height: 56px; padding: 0 10px; }
+  .gcard b { font-size: .82rem; }
+
+  .stage .layer { width: 82vw; height: 80px; gap: 10px; padding: 0 12px; border-left-width: 5px; }
+  .licon { width: 38px; height: 38px; }
+  .layer b { font-size: 1rem; }
+  .layer small { font-size: .75rem; }
+}
+/* MOBFIX-END */

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { User, Shield, Brain, Users } from "lucide-react";
 
 const tags = ["Kali Linux", "Python", "Nmap", "Agentic AI", "Wireshark", "Pandas", "Burp Suite", "LLMs", "Teaching", "ML"];
 
@@ -91,11 +92,21 @@ function Gravity() {
   );
 }
 
-function Layer({ p, i, name, text }: { p: MotionValue<number>; i: number; name: string; text: string }) {
-  const y = useTransform(p, [0.02, 0.3, 0.7, 0.98], [i * 8, (i - 1.5) * 120, (i - 1.5) * 120, i * 8]);
+const layers = [
+  { name: "Mahnoor", text: "Portfolio core", Icon: User, tags: ["Self-learner", "Projects", "Teaching"] },
+  { name: "Cyber Security", text: "Security tools and fundamentals", Icon: Shield, tags: ["Kali Linux", "Nmap", "Burp Suite"] },
+  { name: "AI and ML", text: "Models, data and agents", Icon: Brain, tags: ["Python", "LLMs", "Scikit-learn"] },
+  { name: "Soft Skills", text: "Working with people", Icon: Users, tags: ["Communication", "Mentoring", "Teamwork"] },
+];
+
+function Layer({ p, i }: { p: MotionValue<number>; i: number }) {
+  const y = useTransform(p, [0.02, 0.3, 0.7, 0.98], [i * 10, (i - 1.5) * 132, (i - 1.5) * 132, i * 10]);
+  const { name, text, Icon, tags } = layers[i];
   return (
     <motion.div className="layer" style={{ y, zIndex: 4 - i }}>
-      <b>{name}</b><small>{text}</small>
+      <span className="licon"><Icon size={28} /></span>
+      <div><b>{name}</b><small>{text}</small></div>
+      <ul>{tags.map((t) => <li key={t}>{t}</li>)}</ul>
     </motion.div>
   );
 }
@@ -103,12 +114,10 @@ function Layer({ p, i, name, text }: { p: MotionValue<number>; i: number; name: 
 function Exploded() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const layers = [["Mahnoor", "Portfolio core"], ["Cyber Security", "Kali Linux and tools"],
-    ["AI and ML", "Python, LLMs, Scikit-learn"], ["Soft Skills", "Teaching and teamwork"]];
   return (
     <div ref={ref} className="exploded">
       <div className="stage">
-        {layers.map(([name, text], i) => <Layer key={name} p={scrollYProgress} i={i} name={name} text={text} />)}
+        {layers.map((l, i) => <Layer key={l.name} p={scrollYProgress} i={i} />)}
       </div>
     </div>
   );

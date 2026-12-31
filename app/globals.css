@@ -384,3 +384,9 @@ h2 { margin-bottom: 22px; }
   .layer ul { display: none; }
 }
 /* WIDE-END */
+/* FAST-START */
+.exploded { height: auto; }
+.exploded .stage { position: static; height: auto; display: flex; flex-direction: column; align-items: center;
+  gap: 14px; padding: 16px 0; }
+.exploded .layer { flex: none; }
+/* FAST-END */

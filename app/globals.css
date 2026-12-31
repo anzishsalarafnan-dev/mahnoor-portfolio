@@ -285,3 +285,11 @@ article.reborn, .grid article.reborn, .layer.reborn { background: linear-gradien
 @media (prefers-reduced-motion: reduce) { .drop, .flake, .sky s { display: none; } }
 /* SKY-END */
 .intro { display: none; } /* NO-INTRO */
+/* TOOLSHOT-START */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px;
+  max-width: 860px; margin: 0 auto; padding: 50px 6% 0; }
+.tool-shot { text-align: center; padding: 16px; border-radius: 22px; background: #fffdf8; border: 1px solid var(--gold);
+  box-shadow: 0 18px 40px #a8843f22; transition: transform .3s; }
+.tool-shot:hover { transform: translateY(-8px); }
+.tool-shot img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
+/* TOOLSHOT-END */

@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import ToolShots from "../components/ToolShots";
 import Weather from "../components/Weather";
 import Shatter from "../components/Shatter";
 import Magic from "../components/Magic";
@@ -79,6 +80,7 @@ export default function Home() {
       </div>
       <main>
         <Cards id="skills" title="Skills" items={skills} />
+        <ToolShots />
         <Projects />
         <Certificates />
         <Gallery />

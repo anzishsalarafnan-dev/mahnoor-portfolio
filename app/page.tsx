@@ -5,7 +5,6 @@ import Shatter from "../components/Shatter";
 import Magic from "../components/Magic";
 import Showcase from "../components/Showcase";
 import Effects from "../components/Effects";
-import DotRobot from "../components/DotRobot";
 import Labs from "../components/Labs";
 import ResumeButton from "../components/ResumeButton";
 import Chatbot from "../components/Chatbot";
@@ -53,7 +52,6 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <Chatbot />
-      <DotRobot />
       <Effects />
       <Shatter />
       <nav>

@@ -316,3 +316,36 @@ article.reborn, .grid article.reborn, .layer.reborn { background: linear-gradien
 @keyframes holoGlitch { 25% { translate: -6px 0; filter: hue-rotate(70deg) saturate(2); } 75% { translate: 6px 0; filter: hue-rotate(-70deg); } }
 @media (prefers-reduced-motion: reduce) { .tool-shot, .tool-shot::before, .tool-shot::after, .tool-shot img { animation: none !important; } }
 /* HOLO-END */
+/* NAVPRO-START */
+nav, nav:hover { position: sticky; top: 8px; z-index: 25; margin: 8px 3% 0; padding: 8px 20px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px 16px; border-radius: 20px; border: 1.5px solid transparent;
+  backdrop-filter: none; translate: none; animation: navglow 6s linear infinite;
+  background: linear-gradient(#fffdf8, #fffdf8) padding-box,
+    linear-gradient(90deg, #0b5d3b, #c8a046, #f3e2ae, #0b5d3b) border-box;
+  background-size: 100% 100%, 300% 100%; box-shadow: 0 10px 30px #0b5d3b1f; }
+nav b { font-size: 1.5rem; letter-spacing: .5px; }
+nav > div:first-of-type { display: flex; flex-wrap: nowrap; gap: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+nav a { white-space: nowrap; padding: 7px 13px; font-size: .92rem; font-weight: 600; }
+nav .weather { display: flex; align-items: center; gap: 4px; padding: 0; }
+nav .weather p { margin: 0 6px 0 0; white-space: nowrap; font-size: .8rem; }
+nav .weather button { margin: 0; padding: 5px 12px; font-size: .75rem; text-transform: uppercase; }
+@keyframes navglow { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 300% 0; } }
+
+header { min-height: auto; flex-direction: column; justify-content: center; text-align: center; gap: 0; padding: 36px 6% 30px; }
+header > div:first-child { margin: 0 auto; max-width: 820px; }
+header .orb { display: none; }
+header::before { display: none; }
+header h1 { margin: 0 0 8px; }
+header .btn { margin: 18px 5px 0; }
+section { padding-top: 56px; scroll-margin-top: 80px; }
+section:last-child { padding-bottom: 56px; }
+.robot-area { padding: 0; }
+.portal { height: 170vh; }
+.exploded { height: 160vh; }
+@media (max-width: 800px) {
+  nav, nav:hover { position: sticky; justify-content: center; padding: 8px 10px; }
+  nav b { font-size: 1.2rem; }
+  header { padding: 24px 5%; }
+  section { padding-top: 40px; }
+}
+/* NAVPRO-END */

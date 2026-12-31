@@ -62,11 +62,10 @@ export default function Home() {
           <a href="#projects">Projects</a>
           <a href="#certificates">Certificates</a><a href="#gallery">Gallery</a><a href="#labs">Labs</a><a href="#contact">Contact</a>
         </div>
+        <Weather />
       </nav>
-      <Weather />
       <header>
         <div>
-          <p className="type">&gt; hello, world_</p>
           <h1>Mahnoor Asif</h1>
           <p>Cyber Security Enthusiast, Agentic AI Explorer and Machine Learning Learner</p>
           <a className="btn" href="#projects">View projects</a> <ResumeButton />

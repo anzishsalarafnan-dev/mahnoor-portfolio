@@ -1,5 +1,6 @@
 "use client";
 import { motion, MotionConfig } from "framer-motion";
+import PortalZoom from "../components/PortalZoom";
 import ToolShots from "../components/ToolShots";
 import Weather from "../components/Weather";
 import Shatter from "../components/Shatter";
@@ -80,6 +81,7 @@ export default function Home() {
       <main>
         <Cards id="skills" title="Skills" items={skills} />
         <ToolShots />
+        <PortalZoom />
         <Projects />
         <Certificates />
         <Gallery />

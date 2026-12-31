@@ -387,3 +387,4 @@ h2 { margin-bottom: 22px; }
 .exploded { height: 150vh; } /* SCROLLFIX */
 .portal-stage > b.zoom-word { position: relative; font-size: 13vw; white-space: nowrap; } main .portal { margin: 0 -8%; } /* ZOOM2 */
 .portal { height: 210vh; } /* ZOOMSPEED */
+.tool-shot { cursor: pointer; } .tool-shot.reborn { box-shadow: 0 0 0 4px #c8a046, 0 30px 60px #a8843f66; } /* SHOTBREAK */

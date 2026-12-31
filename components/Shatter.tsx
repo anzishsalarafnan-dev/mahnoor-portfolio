@@ -14,7 +14,7 @@ export default function Shatter() {
 
     const shatter = (e: MouseEvent) => {
       const target = e.target as Element;
-      const card = target.closest<HTMLElement>("article, .layer");
+      const card = target.closest<HTMLElement>("article, .layer, .tool-shot");
       if (busy || !card || target.closest("a, button, input, iframe")) return;
       busy = true;
       const r = card.getBoundingClientRect();

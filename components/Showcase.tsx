@@ -21,8 +21,8 @@ function XRay() {
   );
 }
 
-const cards = [["Kali Linux", "Security"], ["Python", "Programming"], ["Nmap", "Scanning"], ["Agentic AI", "Learning"],
-  ["Wireshark", "Analysis"], ["Pandas", "Data"], ["Burp Suite", "Web security"], ["LLMs", "AI"], ["Teaching", "Soft skill"], ["Scikit-learn", "ML"]];
+const cards = [["Kali Linux", "Security"], ["Nmap", "Security"], ["Wireshark", "Security"], ["Burp Suite", "Security"], ["Python", "AI and ML"],
+  ["Pandas", "AI and ML"], ["Scikit-learn", "AI and ML"], ["LLMs", "AI and ML"], ["Agentic AI", "Learning"], ["Teaching", "Soft skill"]];
 
 function Gravity() {
   const box = useRef<HTMLDivElement>(null);
@@ -82,6 +82,7 @@ function Gravity() {
   return (
     <div ref={box} className="gravity">
       <div className="gbar">
+        <b>Skills Toolkit</b>
         <button onClick={() => api.current.drop()}>Drop all</button>
         <button onClick={() => api.current.reset()}>Arrange</button>
       </div>

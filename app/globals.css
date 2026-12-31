@@ -349,3 +349,21 @@ section:last-child { padding-bottom: 56px; }
   section { padding-top: 40px; }
 }
 /* NAVPRO-END */
+/* FIT-START */
+.ripple { width: 10px; height: 10px; margin: -5px; backdrop-filter: none; box-shadow: 0 0 5px #c8a04655; animation-duration: .6s; }
+@keyframes ripple { to { scale: 3; opacity: 0; } }
+.spark { width: 4px; height: 4px; }
+.xray { height: 300px; margin: 20px auto; }
+.gravity { height: 330px; margin: 20px auto; max-width: 900px; }
+.gbar { align-items: center; flex-wrap: wrap; padding: 14px; }
+.gbar b { font: 700 1.25rem var(--head); color: var(--green); margin-right: 12px; }
+.gcard:nth-of-type(n+6) { border-left-color: var(--gold); }
+.portal { height: 130vh; }
+.exploded { height: 135vh; }
+.marquee { padding: 10px 0; }
+.shots { padding-top: 28px; }
+section { padding-top: 40px; }
+section:last-child { padding-bottom: 40px; }
+h2 { margin-bottom: 22px; }
+@media (max-width: 800px) { .gravity { height: 480px; } .gbar b { width: 100%; text-align: center; margin: 0; } }
+/* FIT-END */
